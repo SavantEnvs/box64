@@ -1,0 +1,15 @@
+project: savantenvs/box64
+target: box64-rcfile
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/box64-rcfile/testsuite
+cmds:
+  # box64 (AFL-instrumented, UBSan halting) with the input as BOX64_RCFILE, running upstream's
+  # test01 guest: the box64rc parser (src/tools/env.c) and the per-program entries it applies.
+  # /mayhem/tests/test01 is only READ (the fixed guest, an upstream test binary), never written.
+  - cmd: /mayhem/box64-rcfile-afl @@ /mayhem/tests/test01  # mayhem-lint: ok-image-path
+    afl: true
+    timeout: 10
+    env:
+      BOX64_NOBANNER: "1"
+      BOX64_LOG: "0"

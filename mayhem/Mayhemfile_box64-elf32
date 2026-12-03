@@ -1,0 +1,16 @@
+project: savantenvs/box64
+target: box64-elf32
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/box64-elf32/testsuite
+cmds:
+  # box64's real loader entry, initialize() (AFL-instrumented, UBSan halting), on a guest i386 (BOX32)
+  # ELF: header/dynamic parser, segment mapping, symbol hashing, needed libs, relocations, TLS.
+  # Stops before running the guest (see mayhem/box64_file_main.c).
+  - cmd: /mayhem/box64-afl @@
+    afl: true
+    timeout: 10
+    env:
+      BOX64_NOBANNER: "1"
+      BOX64_NORCFILES: "1"
+      BOX64_LOG: "0"
